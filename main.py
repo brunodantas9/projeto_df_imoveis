@@ -87,3 +87,17 @@ async def rodar_robo(url: str, pagina_inicial: int = 1, db: Session = Depends(ge
 def listar_imoveis_para_dashboard(db: Session = Depends(get_db)):
     imoveis_salvos = db.query(models.Imovel).all()
     return {"total": len(imoveis_salvos), "dados": imoveis_salvos}
+
+@app.get("/imoveis")
+def listar_imoveis_tratados(db: Session = Depends(get_db)):
+    query = """
+        SELECT 
+            id, id_original, codigo_personalizado, endereco, bairro,
+            tamanho_m2, preco, quartos, vagas, suites, preco_por_m2,
+            url_anuncio, data_coleta, nome_operacao, nome_tipo_imovel,
+            nome_imobiliaria
+        FROM tb_imoveis_tratados
+    """
+    from sqlalchemy import text
+    resultado = db.execute(text(query)).fetchall()
+    return [dict(row._mapping) for row in resultado]
