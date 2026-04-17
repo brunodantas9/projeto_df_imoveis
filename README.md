@@ -99,9 +99,9 @@ CREATE TABLE IF NOT EXISTS tb_imoveis (
 INSERT IGNORE INTO tb_tipo_operacao (id, nome_operacao) VALUES (1, 'aluguel'), (2, 'venda');
 INSERT IGNORE INTO tb_tipo_imovel (id, nome_tipo_imovel) VALUES (1, 'apartamento'), (2, 'casa');
 
----
+```
 
-## 🤖 Rodando o Robô de Coleta
+### 🤖 Rodando o Robô de Coleta
 
 ### Passo 1 — Abra o Chrome com depuração remota
 Abra um terminal e rode:
