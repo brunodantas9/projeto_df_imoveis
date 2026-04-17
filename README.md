@@ -30,7 +30,7 @@ cd Projeto_df_imoveis
 uv sync
 uv run playwright install chromium
 ```
-
+### RAFAEL NÃO ESQUECA DE SEMPRE QUE ABRIR UM TERMINAL COLOCAR cd .\projeto_df_imoveis\ 
 ---
 
 ###  Configuração da Senha do Banco (Local)
