@@ -31,13 +31,19 @@ TEMPLATE = "plotly_dark"
 
 @st.cache_data
 def carregar_dados():
-    import requests
-    response = requests.get("http://127.0.0.1:8000/imoveis")
-    df = pd.DataFrame(response.json())
+    # Usando o engine direto para ler a tabela tratada
+    from database import engine 
+    query = "SELECT * FROM tb_imoveis_tratados"
+    
+    # O pandas lê diretamente do SQL e já transforma em DataFrame
+    df = pd.read_sql(query, engine)
+    
+    # Garantindo a tipagem para os cálculos do dashboard
     df["preco"] = pd.to_numeric(df["preco"], errors="coerce")
     df["tamanho_m2"] = pd.to_numeric(df["tamanho_m2"], errors="coerce")
     df["preco_por_m2"] = pd.to_numeric(df["preco_por_m2"], errors="coerce")
     df["quartos_num"] = pd.to_numeric(df["quartos"], errors="coerce")
+    
     # Agrupa quartos acima de 5 em "6+"
     df["quartos_grupo"] = df["quartos_num"].apply(
         lambda x: "6+" if pd.notna(x) and x >= 6 else (str(int(x)) if pd.notna(x) else "N/A")
@@ -45,6 +51,8 @@ def carregar_dados():
     return df
 
 df = carregar_dados()
+
+
 
 # ── SIDEBAR ──
 with st.sidebar:
