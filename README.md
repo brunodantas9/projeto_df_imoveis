@@ -122,16 +122,8 @@ uv run uvicorn main:app --reload
 ```
 
 ### Passo 4 — Dispare a coleta
-Acesse `http://127.0.0.1:8000/docs`, clique em `POST /scraping` → **Try it out** e use as URLs:
-
-| URL | Descrição |
-|-----|-----------|
-| `https://www.dfimoveis.com.br/aluguel/df/brasilia/apartamento` | Apartamentos para alugar |
-| `https://www.dfimoveis.com.br/aluguel/df/brasilia/casa` | Casas para alugar |
-| `https://www.dfimoveis.com.br/venda/df/brasilia/apartamento` | Apartamentos à venda |
-| `https://www.dfimoveis.com.br/venda/df/brasilia/casa` | Casas à venda |
-
-> ⚠️ Rode uma URL por vez. Aguarde terminar antes de iniciar a próxima.
+Acesse `http://127.0.0.1:8000/docs`, clique em `POST /scraping` → **Try it out** e use as URL:
+https://www.dfimoveis.com.br/aluguel/df/brasilia/casa/5-quartos
 
 
 
