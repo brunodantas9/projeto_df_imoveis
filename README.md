@@ -41,10 +41,10 @@ uv run playwright install chromium
    * `database.py`
    * `tratamento_dados.py`
 2. Em ambos os arquivos, localize a linha que começa com `create_engine`.
-3. Substitua o termo `Tricolor99` pela senha que **você** criou ao instalar o MySQL localmente.
+3. Substitua o termo `SUA_SENHA_MYSQL` pela senha que **você** criou ao instalar o MySQL localmente.
 
 **Exemplo prático:**
-* **Como está no código:** `...root:Tricolor99@127.0.0.1...`
+* **Como está no código:** `...root:SUA_SENHA_MYSQL@127.0.0.1...`
 * **Se a sua senha for 'admin123', mude para:** `...root:admin123@127.0.0.1...`
 
 *Dica: Certifique-se de manter os dois pontos (`:`) antes e o arroba (`@`) depois da senha.*
